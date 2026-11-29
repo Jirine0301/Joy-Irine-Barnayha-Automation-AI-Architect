@@ -2330,7 +2330,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     var q = new URLSearchParams(location.search), h = q.get('h');
     if (h && /^(c-)?[a-z0-9]{6}$/i.test(h)) localStorage.setItem('sn_h', h); else h = localStorage.getItem('sn_h');
     if (!h || !('IntersectionObserver' in window)) return;
-    var seen = {}, started = false, URL_ = 'https://automatedjirine.app.n8n.cloud/webhook/sniper-visit';
+    var seen = {}, started = false, URL_ = 'https://n8n-production-aec9aa78.up.railway.app/webhook/sniper-visit';
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) seen[e.target.id] = 1; }); }, { threshold: 0.35 });
     document.querySelectorAll('section[id]').forEach(function(s){ io.observe(s); });
     function send(){

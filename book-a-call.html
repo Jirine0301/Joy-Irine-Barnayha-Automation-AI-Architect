@@ -82,7 +82,7 @@ p{color:rgba(255,255,255,0.6);font-size:15px;margin-bottom:36px;}
   window.addEventListener('message', function(e){
     if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
     var p = e.data.payload || {};
-    fetch('https://automatedjirine.app.n8n.cloud/webhook/site-booking', {
+    fetch('https://n8n-production-aec9aa78.up.railway.app/webhook/site-booking', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
       body: JSON.stringify({ src: src || 'nav', h: (function(){ try { return localStorage.getItem('sn_h') || ''; } catch(e){ return ''; } })(), event_uri: (p.event && p.event.uri) || '', invitee_uri: (p.invitee && p.invitee.uri) || '' })
     }).catch(function(){});
