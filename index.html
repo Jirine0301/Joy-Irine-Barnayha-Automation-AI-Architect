@@ -782,6 +782,21 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 <style>/* alternate section backgrounds black/gray */#ai-sales{background:var(--s1)}.aibuild-techstack{background:var(--bg)}#ai-build{background:var(--s1)}.services{background:var(--bg)}</style>
 <link rel="stylesheet" href="/js/hero-sphere.css">
 <style>.hero-photo{z-index:2!important}@media(max-width:700px){#tui-bg>div{left:-511px!important;width:1040px!important;top:-12%!important}.photo-shade{display:none!important}.hero-photo{z-index:1!important}#tui-bg{-webkit-mask-image:radial-gradient(ellipse 234px 40% at 130px 38%,#000 55%,transparent 100%)!important;mask-image:radial-gradient(ellipse 234px 40% at 130px 38%,#000 55%,transparent 100%)!important}}</style>
+<style id="hiw-anim">
+.hiw-flow{position:absolute;top:32px;left:10%;height:2px;width:0;background:linear-gradient(90deg,rgba(237,185,46,0),#edb92e 70%,#fff3c4);box-shadow:0 0 12px rgba(237,185,46,.7);z-index:0;transition:width 3s cubic-bezier(.45,0,.2,1);pointer-events:none}
+.hiw.in .hiw-flow{width:80%}
+.hiw-step{opacity:.35;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.hiw-num{position:relative;z-index:1;transition:box-shadow .9s ease,background .9s ease,color .9s ease}
+.hiw.in .hiw-step{opacity:1;transform:none}
+.hiw.in .hiw-num{box-shadow:0 0 0 6px rgba(237,185,46,.08),0 0 28px rgba(237,185,46,.45)}
+.hiw.in .hiw-step:nth-of-type(1),.hiw.in .hiw-step:nth-of-type(1) .hiw-num{transition-delay:.1s}
+.hiw.in .hiw-step:nth-of-type(2),.hiw.in .hiw-step:nth-of-type(2) .hiw-num{transition-delay:.75s}
+.hiw.in .hiw-step:nth-of-type(3),.hiw.in .hiw-step:nth-of-type(3) .hiw-num{transition-delay:1.4s}
+.hiw.in .hiw-step:nth-of-type(4),.hiw.in .hiw-step:nth-of-type(4) .hiw-num{transition-delay:2.05s}
+.hiw.in .hiw-step:nth-of-type(5),.hiw.in .hiw-step:nth-of-type(5) .hiw-num{transition-delay:2.7s}
+@media(max-width:900px){.hiw-flow{display:none}}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("how-it-works");if(!s)return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){s.classList.add("in");o.disconnect()}},{threshold:.35}).observe(s)})</script>
 </head>
 <body>
 
@@ -848,7 +863,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
   <div class="sec-label">How It Works</div>
   <div class="sec-h2">From First Call to <span class="mg">Autopilot</span></div>
   <p class="hiw-sub">A simple, done-for-you process. You focus on your business, I build the system.</p>
-  <div class="hiw-steps">
+  <div class="hiw-steps"><div class="hiw-flow"></div>
     <div class="hiw-step"><div class="hiw-num">1</div><h3>Free Discovery Call</h3><p>We talk through how your business runs today and find where leads, time, and money are slipping through the cracks.</p></div>
     <div class="hiw-step"><div class="hiw-num">2</div><h3>Custom System Plan</h3><p>I map out your AI system around how you actually work, built for your business, not a template.</p></div>
     <div class="hiw-step"><div class="hiw-num">3</div><h3>Build &amp; Test</h3><p>I build every workflow and test it end-to-end. You see it working before anything touches your real customers.</p></div>
@@ -2395,5 +2410,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
  });
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script id="scroll-reveal">addEventListener("load",()=>{if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
+const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch");
+document.querySelectorAll("section .sec-label,section .sec-h2,section h2").forEach(e=>{if(skip(e))return;e.style.transition="none";
+gsap.from(e,{opacity:0,y:24,duration:1.1,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 88%",once:true}})});
+document.querySelectorAll("section img").forEach(e=>{if(skip(e))return;e.style.transition="none";
+gsap.from(e,{scale:.94,opacity:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 90%",once:true}})});})</script>
 </body>
 </html>
