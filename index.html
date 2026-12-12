@@ -1905,14 +1905,8 @@ function nextShot(){
   showShot(shotIdx+1);
   resetShotTimer();
 }
-// Carousel waits on the front workflow until its demo video finishes, then turns to the next one
-function resetShotTimer(){
-  if(shotTimer)clearInterval(shotTimer);
-  shotTimer=setInterval(function(){
-    var v=shotSlides[shotIdx]&&shotSlides[shotIdx].querySelector('video');
-    if(!v){showShot(shotIdx+1);return;}if(v.duration&&isFinite(v.duration)&&v.currentTime>=v.duration-0.4)showShot(shotIdx+1);
-  },300);
-}
+// No auto-rotation: after the one entrance spin the carousel stays put; visitors click to see the other workflows
+function resetShotTimer(){if(shotTimer)clearInterval(shotTimer);shotTimer=null;}
 // Entrance: when the section comes into view, the cards spin around once and stop with the first workflow in front
 if(shotSlides.length){
   window.__shotSpinning=true;
