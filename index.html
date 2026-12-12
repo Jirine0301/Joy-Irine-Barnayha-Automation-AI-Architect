@@ -1883,11 +1883,17 @@ function showShot(i){
   var n=shotSlides.length;
   shotIdx=(i+n)%n;
   shotSlides.forEach(function(s,idx){
+    var was=s.classList.contains('cf-prev')?'p':s.classList.contains('cf-next')?'n':'';
     s.classList.remove('cf-center','cf-next','cf-prev','cf-lift');
     var offset=(idx-shotIdx+n)%n;
+    var now=offset===0?'c':offset===1?'n':'p';
+    // a card jumping from one side to the other would sweep behind the front card and leave a ghost trail: jump it instantly while hidden, then fade it in
+    var wrap=(was==='p'&&now==='n')||(was==='n'&&now==='p');
+    if(wrap){s.style.transition='none';s.style.opacity='0';}
     if(offset===0)s.classList.add('cf-center');
     else if(offset===1)s.classList.add('cf-next');
     else s.classList.add('cf-prev');
+    if(wrap){void s.offsetWidth;s.style.transition='';s.style.opacity='';}
     var vid=s.querySelector('video');
     if(vid){
       if(offset===0){vid.currentTime=0;vid.play();}
