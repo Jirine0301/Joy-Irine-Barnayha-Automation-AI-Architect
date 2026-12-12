@@ -2415,7 +2415,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch");
 document.querySelectorAll("section .sec-label,section .sec-h2,section h2").forEach(e=>{if(skip(e))return;e.style.transition="none";
 gsap.from(e,{opacity:0,y:24,duration:1.1,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 88%",once:true}})});
-document.querySelectorAll("#smm .smm-head > *").forEach(e=>{e.style.transition="none";
+document.querySelectorAll("#smm .smm-head > *,#how-it-works > .sec-label,#how-it-works > .sec-h2,#how-it-works > .hiw-sub").forEach(e=>{e.style.transition="none";
 gsap.from(e,{opacity:0,y:24,duration:1.1,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 88%",once:true}})});
 document.querySelectorAll("section img").forEach(e=>{if(skip(e))return;e.style.transition="none";
 gsap.from(e,{scale:.94,opacity:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 90%",once:true}})});})</script>
