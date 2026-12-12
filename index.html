@@ -2430,9 +2430,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script id="scroll-reveal">addEventListener("load",()=>{if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
-const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch,.tools-list");
-const tl=[...document.querySelectorAll(".tools-list .tool")];if(tl.length){tl.forEach(t=>t.style.transition="none");
-gsap.from(tl,{scale:.8,opacity:0,duration:.8,ease:"power2.out",stagger:.08,scrollTrigger:{trigger:".tools-list",start:"top 85%",once:true},onComplete:()=>tl.forEach(t=>{t.style.transition="";})});}
+const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch,.tools-list,.services-grid");
+const zoomIn=(wrap,item,st)=>{const tl=[...document.querySelectorAll(wrap+" "+item)];if(!tl.length)return;tl.forEach(t=>t.style.transition="none");
+gsap.from(tl,{scale:.8,opacity:0,duration:.8,ease:"power2.out",stagger:st,scrollTrigger:{trigger:wrap,start:"top 85%",once:true},onComplete:()=>tl.forEach(t=>{t.style.transition="";})});};
+zoomIn(".tools-list",".tool",.08);zoomIn(".services-grid","> .svc",.15);
 document.querySelectorAll("section .sec-label,section .sec-h2,section h2").forEach(e=>{if(skip(e))return;e.style.transition="none";
 gsap.from(e,{opacity:0,y:24,duration:1.1,ease:"power2.out",scrollTrigger:{trigger:e,start:"top 88%",once:true}})});
 document.querySelectorAll("#smm .smm-head > *,#how-it-works > .sec-label,#how-it-works > .sec-h2,#how-it-works > .hiw-sub").forEach(e=>{e.style.transition="none";
