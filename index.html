@@ -545,6 +545,9 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 .s-mini .s-lead{font-size:10px;line-height:1.5;opacity:.7;margin:0;}
 .s-mini .s-cta{display:inline-block;padding:8px 14px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;}
 /* AI Sales Systems (live niche demos) */
+#ai-sales{position:relative;overflow:hidden;}
+#ai-sales>*:not(#ais-bg){position:relative;z-index:1;}
+#ais-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95;}
 .ais-grid{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:24px;justify-content:center;font-family:'Montserrat',sans-serif;}
 .ais-card{position:relative;display:flex;flex-direction:column;background:#0f0f0f;border:1px solid #1d1d1d;border-radius:24px;padding:28px 26px;text-decoration:none;color:#fff;overflow:hidden;transition:transform .6s var(--ease-out),border-color .6s,box-shadow .6s;}
 .ais-card.is-live{border-color:rgba(237,185,46,0.35);background:radial-gradient(120% 70% at 50% 0%,rgba(139,0,75,0.28),transparent 60%),#0f0f0f;}
@@ -877,6 +880,31 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 
 <!-- AI SALES SYSTEMS (live niche demos) -->
 <section class="samples" id="ai-sales">
+  <canvas id="ais-bg" aria-hidden="true"></canvas>
+  <script>
+  // AI Sales background: slow spiral galaxy, same particle colors as the hero sphere (#a78bfa / #701a75)
+  (function(){
+    var cv=document.getElementById('ais-bg'),sec=document.getElementById('ai-sales');if(!cv||!cv.getContext)return;
+    var cx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,S=[],run=false,raf=0,t=0;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var A=[225,205,255],B=[168,85,247];
+    for(var i=0;i<4200;i++){var arm=i%3,d=Math.pow(Math.random(),1.6),a=arm*2.094+d*5.2+(Math.random()-.5)*(.5+(1-d)*.6),k=Math.random(),rr=d+(Math.random()-.5)*.06;
+      S.push({x:Math.cos(a)*rr,z:Math.sin(a)*rr,y:(Math.random()-.5)*.12*(1-d*.7),r:Math.random()*1.3+.6,c:[A[0]*(1-k)+B[0]*k|0,A[1]*(1-k)+B[1]*k|0,A[2]*(1-k)+B[2]*k|0],o:.6+Math.random()*.4});}
+    function size(){W=sec.offsetWidth;H=sec.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+    // 3D: galaxy disc spins on its own axis, tilted toward the viewer, with a slow camera sway and perspective depth
+    function frame(){cx.clearRect(0,0,W,H);var R=Math.max(W,H)*.5,X=W/2,Y=H/2,cam=2.4;
+      var rot=t,tilt=1.05+Math.sin(t*.7)*.12,cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt);
+      cx.globalCompositeOperation='lighter';
+      var g=cx.createRadialGradient(X,Y,0,X,Y,R*.35);g.addColorStop(0,'rgba(167,139,250,.2)');g.addColorStop(1,'rgba(112,26,117,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+      for(var i=0;i<S.length;i++){var s=S[i],x=s.x*cr-s.z*sr,z=s.x*sr+s.z*cr,y=s.y*ct-z*st,z2=s.y*st+z*ct,f=cam/(cam+z2);
+        if(f<=0)continue;var px=X+x*R*f,py=Y+y*R*f,sz=s.r*f*f,al=Math.min(1,s.o*1.25*Math.min(1,f*f*1.1));
+        cx.fillStyle='rgba('+s.c[0]+','+s.c[1]+','+s.c[2]+','+al+')';cx.beginPath();cx.arc(px,py,sz*.75,0,6.283);cx.fill();}
+      cx.globalCompositeOperation='source-over';if(!still)t+=.0012;if(run&&!still)raf=requestAnimationFrame(frame);}
+    size();if('ResizeObserver' in window)new ResizeObserver(function(){size();if(!run)frame();}).observe(sec);else addEventListener('resize',function(){size();if(!run)frame();});
+    new IntersectionObserver(function(e){run=e[0].isIntersecting;cancelAnimationFrame(raf);if(run)frame();}).observe(sec);
+    frame();
+  })();
+  </script>
   <div class="samples-head">
     <div class="samples-eyebrow">AI Sales Systems</div>
     <h2>Sales &amp; Contracts <em>On</em><br/><span class="mg">Autopilot.</span></h2>
