@@ -1926,11 +1926,17 @@ if(shotSlides.length){
   window.__shotSpinning=true;
   // Click a side card to bring it to the front, or the front card to go to the next one (works any time, even mid-demo)
   shotSlides.forEach(function(s,idx){var v=s.querySelector('video');if(v)v.removeAttribute('onclick');
-    s.addEventListener('click',function(ev){ev.stopPropagation();window.__shotSpinning=false;shotSpun=true;
+    s.addEventListener('click',function(ev){ev.stopPropagation();var bx=document.getElementById('shotCarousel');if(bx&&bx.__swiped&&Date.now()-bx.__swiped<400)return;window.__shotSpinning=false;shotSpun=true;
       if(s.classList.contains('cf-prev'))showShot(idx);else if(s.classList.contains('cf-next'))showShot(idx);else showShot(shotIdx+1);
       resetShotTimer();});});
   showShot(0);shotSlides.forEach(function(s){var v=s.querySelector('video');if(v)v.pause();});
   var shotSpun=false,shotBox=document.getElementById('shotCarousel');
+  // Swipe left/right on phones to move between workflows (any time, even mid-demo)
+  if(shotBox){var sx=null,sy=0;
+    shotBox.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+    shotBox.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){window.__shotSpinning=false;shotSpun=true;showShot(shotIdx+(dx<0?1:-1));resetShotTimer();shotBox.__swiped=Date.now();}},{passive:true});
+  }
   var shotSpin=function(){if(shotSpun)return;shotSpun=true;window.__shotSpinning=true;var n=shotSlides.length,k=0;
     var step=function(){if(!window.__shotSpinning)return;k++;showShot(k);if(k<n){setTimeout(step,700);}else{window.__shotSpinning=false;var f=shotSlides[shotIdx];setTimeout(function(){if(f.classList.contains('cf-center'))f.classList.add('cf-lift');},450);resetShotTimer();}};setTimeout(step,1100);};
   if('IntersectionObserver' in window&&shotBox){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();shotSpin();}},{threshold:.3}).observe(shotBox);}else{shotSpin();}
