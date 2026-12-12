@@ -752,10 +752,27 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 @keyframes owGlow{0%,100%{text-shadow:0 0 2px rgba(237,185,46,0.2);}50%{text-shadow:0 0 12px rgba(237,185,46,0.85);}}
 .other-work .ow-tag{margin-top:10px;font-size:12px;color:rgba(255,255,255,0.4);font-style:italic;}
 .shot-carousel{position:relative;height:380px;max-width:1200px;margin:0 auto;cursor:pointer;user-select:none;perspective:1400px;}
+/* Real Workflows: light running around each video frame, like data flowing through the workflow */
+@property --shot-ang{syntax:'<angle>';initial-value:0deg;inherits:false;}
+.shot-slide::after{content:'';position:absolute;inset:0;border-radius:16px;padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--shot-ang),transparent 0deg,transparent 250deg,rgba(200,30,120,.9) 300deg,#edb92e 340deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:shotRun 4.5s linear infinite;}
+@keyframes shotRun{to{--shot-ang:360deg}}
+/* Entrance: frame starts tilted back in 3D, then settles flat */
+.shot-carousel.shot-pre{transform:rotateX(22deg) translateY(50px) scale(.94);opacity:0;}
+.shot-carousel.shot-in{transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.2s ease;transform:none;opacity:1;}
+/* room below so the enlarged front workflow grows downward without covering the text above */
+@media(min-width:769px){#shotCarousel{margin-bottom:110px;}}
+.shot-desc{max-width:620px;margin:22px auto 0;min-height:3.4em;text-align:center;color:rgba(255,255,255,.6);font-size:16px;line-height:1.7;font-family:'Montserrat',sans-serif;transition:opacity .6s ease;}
+.shot-desc.fade{opacity:0;}
+@media(prefers-reduced-motion:reduce){.shot-slide::after{animation:none}.shot-carousel.shot-pre{transform:none;opacity:1}}
 .shot-slide{position:absolute;top:0;left:50%;width:560px;height:100%;margin-left:-280px;background:#111;border:1.5px solid rgba(237,185,46,0.35);border-radius:16px;overflow:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .6s ease,box-shadow .7s ease;}
 .shot-slide img,.shot-slide video{width:100%;height:calc(100% - 52px);display:block;object-fit:contain;background:#000;}
 .shot-slide .vlabel{padding:14px 18px;font-size:12px;font-weight:700;color:var(--w);text-align:center;text-shadow:0 0 3px rgba(237,185,46,0.7);}
-.shot-slide.cf-center{transform:translateX(0) scale(1) rotateY(0deg);z-index:3;opacity:1;box-shadow:0 24px 60px rgba(0,0,0,0.6);}
+.shot-slide.cf-center{transform:translateX(0) scale(1) rotateY(0deg);transform-origin:center top;z-index:3;opacity:1;box-shadow:0 24px 60px rgba(0,0,0,0.6);}
+.shot-slide.cf-center.cf-lift{transform:scale(1.28);transform-origin:center top;box-shadow:0 40px 90px rgba(0,0,0,0.75);transition:transform 1.1s cubic-bezier(.16,1,.3,1),box-shadow 1.1s ease;}
+@media(max-width:768px){.shot-slide.cf-center.cf-lift{transform:translateY(-8px) scale(1.04);}}
 .shot-slide.cf-next{transform:translateX(340px) scale(0.78) rotateY(-22deg);z-index:2;opacity:0.5;}
 .shot-slide.cf-prev{transform:translateX(-340px) scale(0.78) rotateY(22deg);z-index:2;opacity:0.5;}
 .shot-hint{display:none;position:absolute;top:16px;right:16px;background:none;color:rgba(255,255,255,0.7);font-size:18px;pointer-events:none;z-index:4;}
@@ -991,23 +1008,29 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
   <div class="shot-carousel" id="shotCarousel" onclick="nextShot()">
     <div class="shot-hint">→</div>
     <div class="shot-slide">
-      <video src="/videos/WORKFLOW_03.mp4" autoplay muted loop playsinline onclick="event.stopPropagation()" style="object-fit:cover;"></video>
+      <video src="/videos/WORKFLOW_03.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback onclick="event.stopPropagation()" style="object-fit:cover;"></video>
       <div class="vlabel">Round Robin Lead Routing</div>
     </div>
     <div class="shot-slide">
-      <video src="/videos/lead-disposition-workflow.mp4" autoplay muted loop playsinline onclick="event.stopPropagation()" style="object-fit:cover;"></video>
+      <video src="/videos/lead-disposition-workflow.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback onclick="event.stopPropagation()" style="object-fit:cover;"></video>
       <div class="vlabel">Smart Call Disposition</div>
     </div>
     <div class="shot-slide">
-      <video src="/videos/conversational-ai-workflow.mp4" autoplay muted loop playsinline onclick="event.stopPropagation()" style="object-fit:cover;"></video>
+      <video src="/videos/conversational-ai-workflow.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback onclick="event.stopPropagation()" style="object-fit:cover;"></video>
       <div class="vlabel">Conversational AI Workflow</div>
     </div>
   </div>
+  <script>
+  (function(){var c=document.getElementById('shotCarousel');if(!c||!('IntersectionObserver' in window))return;
+    c.classList.add('shot-pre');c.parentNode.style.perspective='1200px';
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();c.classList.add('shot-in');c.classList.remove('shot-pre');}},{threshold:.3}).observe(c);})();
+  </script>
   <div class="shot-dots" id="shotDots">
     <div class="shot-dot"></div>
     <div class="shot-dot"></div>
     <div class="shot-dot"></div>
   </div>
+  <p class="shot-desc" id="shotDesc" aria-live="polite"></p>
 </section>
 
 <!-- AI BUILD SHOWCASE -->
@@ -1860,7 +1883,7 @@ function showShot(i){
   var n=shotSlides.length;
   shotIdx=(i+n)%n;
   shotSlides.forEach(function(s,idx){
-    s.classList.remove('cf-center','cf-next','cf-prev');
+    s.classList.remove('cf-center','cf-next','cf-prev','cf-lift');
     var offset=(idx-shotIdx+n)%n;
     if(offset===0)s.classList.add('cf-center');
     else if(offset===1)s.classList.add('cf-next');
@@ -1872,16 +1895,38 @@ function showShot(i){
     }
   });
   shotDots.forEach(function(d,idx){d.classList.toggle('active',idx===shotIdx);});
+  // explanation under the carousel follows the workflow in front
+  var dsc=document.getElementById('shotDesc'),DESC=["Every new lead is assigned to the next available team member automatically, so no lead waits and the workload stays even.","After every call, the outcome is logged and the right next step fires on its own: follow-up, booking, or close-out.","Your whole sales process on autopilot: AI answers every inquiry instantly, qualifies the lead, books the appointment, then sends the proposal, contract and invoice until it's paid."];
+  if(dsc&&DESC[shotIdx]!==dsc.dataset.t){dsc.dataset.t=DESC[shotIdx];dsc.classList.add('fade');var t=DESC[shotIdx];setTimeout(function(){dsc.textContent=t;dsc.classList.remove('fade');},350);}
+  // once a workflow lands in front, it rises and grows so the demo is easy to see
+  var cur=shotIdx;clearTimeout(window.__shotLift);window.__shotLift=setTimeout(function(){if(cur===shotIdx&&shotSlides[cur]&&!window.__shotSpinning)shotSlides[cur].classList.add('cf-lift');},800);
 }
 function nextShot(){
   showShot(shotIdx+1);
   resetShotTimer();
 }
+// Carousel waits on the front workflow until its demo video finishes, then turns to the next one
 function resetShotTimer(){
   if(shotTimer)clearInterval(shotTimer);
-  shotTimer=setInterval(function(){showShot(shotIdx+1);},4000);
+  shotTimer=setInterval(function(){
+    var v=shotSlides[shotIdx]&&shotSlides[shotIdx].querySelector('video');
+    if(!v||!v.duration||v.currentTime>=v.duration-0.4)showShot(shotIdx+1);
+  },300);
 }
-if(shotSlides.length){showShot(0);resetShotTimer();}
+// Entrance: when the section comes into view, the cards spin around once and stop with the first workflow in front
+if(shotSlides.length){
+  window.__shotSpinning=true;
+  // Click a side card to bring it to the front, or the front card to go to the next one (works any time, even mid-demo)
+  shotSlides.forEach(function(s,idx){var v=s.querySelector('video');if(v)v.removeAttribute('onclick');
+    s.addEventListener('click',function(ev){ev.stopPropagation();window.__shotSpinning=false;shotSpun=true;
+      if(s.classList.contains('cf-prev'))showShot(idx);else if(s.classList.contains('cf-next'))showShot(idx);else showShot(shotIdx+1);
+      resetShotTimer();});});
+  showShot(0);shotSlides.forEach(function(s){var v=s.querySelector('video');if(v)v.pause();});
+  var shotSpun=false,shotBox=document.getElementById('shotCarousel');
+  var shotSpin=function(){if(shotSpun)return;shotSpun=true;window.__shotSpinning=true;var n=shotSlides.length,k=0;
+    var step=function(){if(!window.__shotSpinning)return;k++;showShot(k);if(k<n){setTimeout(step,1200);}else{window.__shotSpinning=false;var f=shotSlides[shotIdx];setTimeout(function(){if(f.classList.contains('cf-center'))f.classList.add('cf-lift');},800);resetShotTimer();}};setTimeout(step,1900);};
+  if('IntersectionObserver' in window&&shotBox){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();shotSpin();}},{threshold:.3}).observe(shotBox);}else{shotSpin();}
+}
 
 </script>
 
