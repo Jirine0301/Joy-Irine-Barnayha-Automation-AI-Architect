@@ -2062,7 +2062,7 @@ if(shotSlides.length){showShot(0);resetShotTimer();}
 
 // ── SMM STACK ──
 const SMM_NICHES = [
-  { brand:'PRESTIGE PROPERTIES', l1:'WHERE', l2:'LUXURY', l3:'LIVES.', niche:'REAL ESTATE', biz:'Prestige Properties Group', desc:'Curated listings for discerning buyers.', accent:'#c9a96e', photo:'photo-1600047509807-ba8f99d2cdde', cover:'/images/prestige-properties-cover.png',
+  { brand:'PRESTIGE PROPERTIES', l1:'WHERE', l2:'LUXURY', l3:'LIVES.', niche:'REAL ESTATE', biz:'Prestige Properties Group', desc:'Curated listings for discerning buyers.', accent:'#c9a96e', photo:'photo-1600047509807-ba8f99d2cdde', cover:'/images/prestige-properties-cover.webp',
     samples:[
       {cover:'/images/prestige-sample-1.png'},
       {cover:'/images/prestige-sample-3.png'},
@@ -2075,7 +2075,7 @@ const SMM_NICHES = [
       {l1:'JUST',l2:'LISTED',l3:'TODAY.',photo:'photo-1570129477492-45c003edd2be'},
       {l1:'INVEST',l2:'SMART',l3:'NOW.',photo:'photo-1560520653-9e0e4c89eb11'},
     ]},
-  { brand:'EMBER & OAK', l1:'TASTE THE', l2:'EXTRA-', l3:'ORDINARY.', niche:'FINE DINING', biz:'Ember & Oak Restaurant', desc:'Where every dish tells a story.', accent:'#e8a060', photo:'photo-1414235077428-338989a2e8c0', cover:'/images/ember-oak-cover.png',
+  { brand:'EMBER & OAK', l1:'TASTE THE', l2:'EXTRA-', l3:'ORDINARY.', niche:'FINE DINING', biz:'Ember & Oak Restaurant', desc:'Where every dish tells a story.', accent:'#e8a060', photo:'photo-1414235077428-338989a2e8c0', cover:'/images/ember-oak-cover.webp',
     samples:[
       {l1:'WEEKEND',l2:"CHEF'S",l3:'TABLE.',photo:'photo-1555396273-367ea4eb4db5'},
       {l1:'FARM TO',l2:'TABLE',l3:'FRIDAY.',photo:'photo-1547573854-74d2a71d0826'},
@@ -2088,7 +2088,7 @@ const SMM_NICHES = [
       {l1:'DINE',l2:'UNDER THE',l3:'STARS.',photo:'photo-1550966871-3ed3cdb5ed0c'},
       {l1:'TASTE',l2:'THE',l3:'SEASON.',photo:'photo-1467003909585-2f8a72700288'},
     ]},
-  { brand:'APEX PERFORMANCE', l1:'BUILT', l2:'TO', l3:'PERFORM.', niche:'FITNESS & WELLNESS', biz:'Apex Performance', desc:'Fueling elite athletes worldwide.', accent:'#e03030', photo:'photo-1534438327276-14e5300c3a48', cover:'/images/apex-performance-cover.png',
+  { brand:'APEX PERFORMANCE', l1:'BUILT', l2:'TO', l3:'PERFORM.', niche:'FITNESS & WELLNESS', biz:'Apex Performance', desc:'Fueling elite athletes worldwide.', accent:'#e03030', photo:'photo-1534438327276-14e5300c3a48', cover:'/images/apex-performance-cover.webp',
     samples:[
       {cover:'/images/apex-performance-sample-1.png'},
       {cover:'/images/apex-performance-sample-2.png'},
@@ -2114,7 +2114,7 @@ const SMM_NICHES = [
       {l1:'ELEVATE',l2:'YOUR',l3:'WARDROBE.',photo:'photo-1529139574466-a303027c1d8b'},
       {l1:'CRAFTED',l2:'FOR',l3:'ICONS.',photo:'photo-1524504388940-b1c1722653e1'},
     ]},
-  { brand:'COOLCREST', l1:'COMFORT', l2:'ON', l3:'DEMAND.', niche:'HVAC SERVICES', biz:'Coolcrest HVAC', desc:'Heating & cooling done right.', accent:'#4fc3f7', photo:'photo-1642749776312-aa42ce20c9f5', cover:'/images/coolcrest-cover.png',
+  { brand:'COOLCREST', l1:'COMFORT', l2:'ON', l3:'DEMAND.', niche:'HVAC SERVICES', biz:'Coolcrest HVAC', desc:'Heating & cooling done right.', accent:'#4fc3f7', photo:'photo-1642749776312-aa42ce20c9f5', cover:'/images/coolcrest-cover.webp',
     samples:[
       {l1:'ROOFTOP',l2:'INSTALLS',l3:'DONE RIGHT.',photo:'photo-1705579605238-24a90c8799c5'},
       {l1:'CERTIFIED',l2:'TECHS',l3:'ON CALL.',photo:'photo-1660330589693-99889d60181e'},
@@ -2161,6 +2161,7 @@ function smmDealIn(){
   const cards = [...st.querySelectorAll('.smm-card')].filter(c => Math.abs(+c.dataset.pos) <= 2);
   if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){ smmStartAuto(); return; }
   cards.forEach(c => { c.style.setProperty('--dr', (+c.dataset.pos * 3) + 'deg'); c.classList.add('smm-deck'); });
+  cards.forEach(c => { const m = (c.innerHTML.match(/url\('([^']+)'\)/) || [])[1]; if(m) new Image().src = m; });
   const order = ['-1','1','-2','2','0'].map(p => cards.find(c => c.dataset.pos === p)).filter(Boolean);
   new IntersectionObserver((es, o) => {
     if(!es[0].isIntersecting) return;
