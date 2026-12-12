@@ -1910,7 +1910,7 @@ function resetShotTimer(){
   if(shotTimer)clearInterval(shotTimer);
   shotTimer=setInterval(function(){
     var v=shotSlides[shotIdx]&&shotSlides[shotIdx].querySelector('video');
-    if(!v||!v.duration||v.currentTime>=v.duration-0.4)showShot(shotIdx+1);
+    if(!v){showShot(shotIdx+1);return;}if(v.duration&&isFinite(v.duration)&&v.currentTime>=v.duration-0.4)showShot(shotIdx+1);
   },300);
 }
 // Entrance: when the section comes into view, the cards spin around once and stop with the first workflow in front
