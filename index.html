@@ -599,6 +599,8 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 .smm-card[data-pos="1"]{transform:translateX(210px) rotate(10deg) scale(0.87);z-index:4;box-shadow:0 8px 20px rgba(0,0,0,0.35);opacity:1;pointer-events:auto;}
 .smm-card[data-pos="-2"]{transform:translateX(-360px) rotate(-18deg) scale(0.74);z-index:3;opacity:0.55;pointer-events:auto;}
 .smm-card[data-pos="2"]{transform:translateX(360px) rotate(18deg) scale(0.74);z-index:3;opacity:0.55;pointer-events:auto;}
+.smm-card.smm-deck{transform:translateY(30px) rotate(var(--dr,0deg)) scale(.82)!important;opacity:1!important;}
+.smm-card.smm-dealt{transition:transform 1.6s cubic-bezier(.34,1.2,.5,1),opacity 1.2s ease,box-shadow .3s ease;}
 .smm-card-top{position:absolute;top:18px;left:18px;right:18px;z-index:2;}
 .smm-card-mid{position:absolute;top:42%;left:18px;right:18px;transform:translateY(-50%);z-index:2;}
 .smm-card-bot{position:absolute;bottom:0;left:0;right:0;padding:22px 20px;z-index:2;}
@@ -2150,7 +2152,22 @@ function smmBuildCards(){
   </div>`).join('');
   smmCurrent = 0;
   smmUpdateStack();
-  smmStartAuto();
+  smmDealIn();
+}
+
+// Card-deal entrance: cards wait stacked like a deck, then get dealt out to the fan one by one
+function smmDealIn(){
+  const st = document.getElementById('smm-stack');
+  const cards = [...st.querySelectorAll('.smm-card')].filter(c => Math.abs(+c.dataset.pos) <= 2);
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){ smmStartAuto(); return; }
+  cards.forEach(c => { c.style.setProperty('--dr', (+c.dataset.pos * 3) + 'deg'); c.classList.add('smm-deck'); });
+  const order = ['-1','1','-2','2','0'].map(p => cards.find(c => c.dataset.pos === p)).filter(Boolean);
+  new IntersectionObserver((es, o) => {
+    if(!es[0].isIntersecting) return;
+    o.disconnect();
+    order.forEach((c, i) => setTimeout(() => { c.classList.add('smm-dealt'); c.classList.remove('smm-deck'); }, 500 + i * 450));
+    setTimeout(() => { cards.forEach(c => c.classList.remove('smm-dealt')); smmStartAuto(); }, 500 + order.length * 450 + 1700);
+  }, { threshold: 0.4 }).observe(st);
 }
 
 function smmUpdateStack(){
