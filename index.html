@@ -1611,7 +1611,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 
 <!-- AI TWIN + WHATSAPP FAB — outside .wrap so position:fixed works on all pages -->
 <div class="ai-fab">
-  <button class="joy-fab" onclick="buksanAngAi()" aria-label="Chat with Joy" title="Chat with Joy"><span class="joy-ic joy-ic-call"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><span class="joy-ic joy-ic-chat"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.4 3.5A.6.6 0 0 1 3.6 21v-3.1A2 2 0 0 1 2 16V6a2 2 0 0 1 2-2Zm3.5 7.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/></svg></span></button>
+  <button class="joy-fab" onclick="buksanAngAi()" aria-label="Talk to Joy" title="Talk to Joy"><span class="joy-ic joy-ic-call"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><span class="joy-ic joy-ic-chat"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.4 3.5A.6.6 0 0 1 3.6 21v-3.1A2 2 0 0 1 2 16V6a2 2 0 0 1 2-2Zm3.5 7.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/></svg></span></button>
 </div>
 
 <!-- AI TWIN MODAL — ElevenLabs Agent (call or chat), same card design as before -->
@@ -1666,14 +1666,14 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
     <button class="ai-x" onclick="sarhanAngAi()" aria-label="Close">✕</button>
     <div id="aiOrb"><img src="/images/portfolio-2.png" alt="Joy"></div>
     <div class="ai-name">Joy Irine Barnayha</div>
-    <div id="aiStatus">Chatting</div>
+    <div id="aiStatus">How would you like to talk?</div>
 
     <div id="aiChoose" style="display:flex;flex-direction:column;gap:12px;width:100%;">
       <div class="ai-pick">
         <button class="ai-call" onclick="aiStartCall()">📞 Call</button>
         <button class="ai-chat" onclick="aiStartChat()">💬 Chat</button>
       </div>
-      <div class="ai-hint">Talk with my voice, or type if you prefer.</div>
+      <div class="ai-hint">Call me on WhatsApp, or chat with me here.</div>
     </div>
 
     <div id="aiCallView" style="display:none;flex-direction:column;gap:12px;width:100%;">
@@ -1693,7 +1693,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
     <div id="aiBookView" style="display:none;flex-direction:column;gap:12px;width:100%;align-items:center;">
       <div class="ai-hint" style="font-size:11.5px;color:rgba(255,255,255,0.75);">Let's finalize the details together. Pick a time that works for you.</div>
       <a class="ai-book" href="https://joyirinebarnayha.com/book-a-call?src=ai" target="_blank" rel="noopener">📅 Book a meeting</a>
-      <button class="ai-link" onclick="aiBack()">Back to chat</button>
+      <button class="ai-link" onclick="aiBack()">Back</button>
     </div>
   </div>
 </div>
@@ -1718,8 +1718,9 @@ function typing(){ const t = addMsg('ai', '...'); t.classList.add('typing'); t.i
 function untype(){ const t = $('aiTyping'); if (t) t.remove(); }
 function showBook(msg){ view('aiBookView'); stat(msg || 'One last thing'); bookShown = true; }
 function startChat(){ view('aiChatView'); stat('Chatting'); if (!history.length) { $('aiMsgs').innerHTML = ''; addMsg('ai', GREETING); history.push({ role: 'assistant', content: GREETING }); } setTimeout(() => $('aiText').focus(), 50); }
-window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; talked = false; bookShown = false; startChat(); };
-window.aiBack = function(){ startChat(); };
+window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; talked = false; bookShown = false; view('aiChoose'); stat('How would you like to talk?'); };
+window.aiBack = function(){ view('aiChoose'); stat('How would you like to talk?'); };
+window.aiStartCall = function(){ window.open('https://wa.me/639204826475?text=' + encodeURIComponent("Hi Joy! I visited your website and I'd like to call you."), '_blank', 'noopener'); };
 window.aiStartChat = startChat;
 window.sarhanAngAi = function(){
   if (talked && !bookShown) { showBook('Before you go'); return; }
