@@ -1611,7 +1611,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 
 <!-- AI TWIN + WHATSAPP FAB — outside .wrap so position:fixed works on all pages -->
 <div class="ai-fab">
-  <button class="joy-fab" onclick="buksanAngAi()" aria-label="Talk to Joy" title="Talk to Joy"><span class="joy-ic joy-ic-call"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><span class="joy-ic joy-ic-chat"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.4 3.5A.6.6 0 0 1 3.6 21v-3.1A2 2 0 0 1 2 16V6a2 2 0 0 1 2-2Zm3.5 7.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/></svg></span></button>
+  <button class="joy-fab" onclick="buksanAngAi()" aria-label="Chat with Joy" title="Chat with Joy"><span class="joy-ic joy-ic-call"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><span class="joy-ic joy-ic-chat"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.4 3.5A.6.6 0 0 1 3.6 21v-3.1A2 2 0 0 1 2 16V6a2 2 0 0 1 2-2Zm3.5 7.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/></svg></span></button>
 </div>
 
 <!-- AI TWIN MODAL — ElevenLabs Agent (call or chat), same card design as before -->
@@ -1666,7 +1666,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
     <button class="ai-x" onclick="sarhanAngAi()" aria-label="Close">✕</button>
     <div id="aiOrb"><img src="/images/portfolio-2.png" alt="Joy"></div>
     <div class="ai-name">Joy Irine Barnayha</div>
-    <div id="aiStatus">How would you like to talk?</div>
+    <div id="aiStatus">Chatting</div>
 
     <div id="aiChoose" style="display:flex;flex-direction:column;gap:12px;width:100%;">
       <div class="ai-pick">
@@ -1693,30 +1693,18 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
     <div id="aiBookView" style="display:none;flex-direction:column;gap:12px;width:100%;align-items:center;">
       <div class="ai-hint" style="font-size:11.5px;color:rgba(255,255,255,0.75);">Let's finalize the details together. Pick a time that works for you.</div>
       <a class="ai-book" href="https://joyirinebarnayha.com/book-a-call?src=ai" target="_blank" rel="noopener">📅 Book a meeting</a>
-      <button class="ai-link" onclick="aiBack()">Back</button>
+      <button class="ai-link" onclick="aiBack()">Back to chat</button>
     </div>
   </div>
 </div>
-<script type="module">
-import { Conversation } from 'https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.32.1/+esm';
-const AGENT = 'agent_9001m7hg6c45e1qtqms3kmvsaabs';
+<script>
+(function(){
+const CHAT_URL = 'https://n8n-production-aec9aa78.up.railway.app/webhook/site-chat';
+const GREETING = "Hi! Thanks for stopping by. I build automation and AI systems that save business owners time and win them more clients. What kind of business do you run?";
 const $ = (id) => document.getElementById(id);
-let conv = null, talked = false, bookShown = false;
+let history = [], talked = false, bookShown = false, busy = false;
 function view(v){ ['aiChoose','aiCallView','aiChatView','aiBookView'].forEach((x) => { $(x).style.display = x === v ? 'flex' : 'none'; }); $('aiBox').classList.toggle('chat', v === 'aiChatView'); }
 function stat(m){ $('aiStatus').textContent = m; }
-function glow(on){ $('aiOrb').style.boxShadow = on ? '0 0 48px rgba(237,185,46,0.7),0 0 80px rgba(237,185,46,0.3)' : '0 0 28px rgba(237,185,46,0.35)'; }
-let starting = null, cancelled = false;
-async function endConv(){
-  cancelled = true;
-  const c = conv; conv = null;
-  const pending = starting; starting = null;
-  for (const x of [c, pending ? await pending.catch(() => null) : null]) {
-    if (!x) continue;
-    try { x.setVolume && x.setVolume({ volume: 0 }); } catch (e) {}
-    try { await x.endSession(); } catch (e) {}
-  }
-  glow(false);
-}
 function esc(s){ return String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
 function linkify(s){
   return esc(s).replace(/(https?:\/\/)?((?:www\.)?(?:[a-z0-9-]+\.)+(?:com|app|io|me)(?:\/[^\s<]*[^\s<.,!?)])?)/gi, (m, proto, rest) => {
@@ -1728,60 +1716,29 @@ function linkify(s){
 function addMsg(who, text){ const d = document.createElement('div'); d.className = 'm ' + who; if (who === 'ai') d.innerHTML = linkify(text); else d.textContent = text; $('aiMsgs').appendChild(d); $('aiMsgs').scrollTop = $('aiMsgs').scrollHeight; return d; }
 function typing(){ const t = addMsg('ai', '...'); t.classList.add('typing'); t.id = 'aiTyping'; }
 function untype(){ const t = $('aiTyping'); if (t) t.remove(); }
-
-window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; view('aiChoose'); stat('How would you like to talk?'); talked = false; bookShown = false; };
 function showBook(msg){ view('aiBookView'); stat(msg || 'One last thing'); bookShown = true; }
-window.aiBack = function(){ view('aiChoose'); stat('How would you like to talk?'); };
-window.sarhanAngAi = async function(){
-  await endConv();
+function startChat(){ view('aiChatView'); stat('Chatting'); if (!history.length) { $('aiMsgs').innerHTML = ''; addMsg('ai', GREETING); history.push({ role: 'assistant', content: GREETING }); } setTimeout(() => $('aiText').focus(), 50); }
+window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; talked = false; bookShown = false; startChat(); };
+window.aiBack = function(){ startChat(); };
+window.aiStartChat = startChat;
+window.sarhanAngAi = function(){
   if (talked && !bookShown) { showBook('Before you go'); return; }
   $('aiModal').style.display = 'none'; talked = false; bookShown = false;
 };
-window.aiStartCall = async function(){
-  if (conv || starting) return;
-  view('aiCallView'); stat('Connecting...'); cancelled = false; $('aiCal').classList.remove('show');
-  try {
-    await navigator.mediaDevices.getUserMedia({ audio: true });
-    if (cancelled) return;
-    starting = Conversation.startSession({
-      agentId: AGENT, connectionType: 'webrtc',
-      onConnect(){ talked = true; stat('Say hello to start!'); glow(true); },
-      onDisconnect(){ conv = null; glow(false); showBook('Thanks for the call!'); },
-      onMessage(m){ const role = m.role || m.source; if (role !== 'user' && /\b(book|schedul\w*)\b[^.?!]{0,30}\b(meeting|call)\b/i.test(m.message || '')) $('aiCal').classList.add('show'); },
-      onModeChange({ mode }){ stat(mode === 'speaking' ? "Joy is speaking..." : "Go ahead, I'm listening..."); },
-      onError(){ stat('Something went wrong. Please try again.'); },
-    });
-    const c = await starting; starting = null;
-    if (cancelled) { try { c.setVolume({ volume: 0 }); } catch (e) {} try { await c.endSession(); } catch (e) {} return; }
-    conv = c;
-  } catch (e) {
-    starting = null;
-    stat(e && e.name === 'NotAllowedError' ? 'Please allow your microphone to talk.' : 'Could not connect. Please try again.');
-  }
-};
-window.aiEndCall = async function(){ await endConv(); showBook('Thanks for the call!'); };
-window.aiStartChat = async function(){
-  cancelled = false;
-  view('aiChatView'); stat('Chatting'); $('aiMsgs').innerHTML = ''; typing();
-  try {
-    conv = await Conversation.startSession({
-      agentId: AGENT, textOnly: true,
-      onMessage(m){ const role = m.role || m.source; if (role === 'user') { talked = true; return; } untype(); addMsg('ai', m.message); },
-      onDisconnect(){ conv = null; },
-      onError(){ untype(); addMsg('ai', 'Something went wrong. Please try again.'); },
-    });
-    setTimeout(() => $('aiText').focus(), 50);
-  } catch (e) { untype(); addMsg('ai', 'Could not connect. Please try again.'); }
-};
-window.aiSend = function(ev){
+window.aiSend = async function(ev){
   ev.preventDefault();
-  const t = $('aiText').value.trim(); if (!t) return;
-  $('aiText').value = '';
-  addMsg('me', t); talked = true;
-  if (!conv) { addMsg('ai', 'Reconnecting... please send that again in a moment.'); aiStartChat(); return; }
-  typing();
-  try { conv.sendUserMessage(t); } catch (e) { untype(); addMsg('ai', 'Something went wrong. Please try again.'); }
+  const t = $('aiText').value.trim(); if (!t || busy) return;
+  $('aiText').value = ''; addMsg('me', t); talked = true;
+  history.push({ role: 'user', content: t }); busy = true; typing();
+  try {
+    const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-20) }) });
+    const j = await r.json(); untype();
+    const reply = (j && j.reply) || 'Something went wrong. Please try again.';
+    addMsg('ai', reply); history.push({ role: 'assistant', content: reply });
+  } catch (e) { untype(); addMsg('ai', 'Something went wrong. Please try again.'); history.pop(); }
+  busy = false;
 };
+})();
 </script>
 
 <script>
