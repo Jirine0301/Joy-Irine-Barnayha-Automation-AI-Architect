@@ -1717,6 +1717,17 @@ function addMsg(who, text){ const d = document.createElement('div'); d.className
 function typing(){ const t = addMsg('ai', '...'); t.classList.add('typing'); t.id = 'aiTyping'; }
 function untype(){ const t = $('aiTyping'); if (t) t.remove(); }
 function showBook(msg){ view('aiBookView'); stat(msg || 'One last thing'); bookShown = true; }
+const LOG_URL = 'https://n8n-production-aec9aa78.up.railway.app/webhook/site-log';
+const newSid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let chatSid = newSid(), chatLogged = 0;
+function sendLog(sid, type, messages){
+  if (!messages.some(m => m.role === 'user')) return;
+  const body = JSON.stringify({ sessionId: sid, type, messages });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(LOG_URL, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+  try { fetch(LOG_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true }); } catch (e) {}
+}
+function logChat(){ if (history.length > chatLogged) { chatLogged = history.length; sendLog(chatSid, 'chat', history); } }
+window.addEventListener('pagehide', () => { logChat(); if (call && call.log) sendLog(call.sid, 'call', call.log); });
 function startChat(){ view('aiChatView'); stat('Chatting'); if (!history.length) { $('aiMsgs').innerHTML = ''; addMsg('ai', GREETING); history.push({ role: 'assistant', content: GREETING }); } setTimeout(() => $('aiText').focus(), 50); }
 window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; talked = false; bookShown = false; view('aiChoose'); stat('How would you like to talk?'); };
 window.aiBack = function(){ view('aiChoose'); stat('How would you like to talk?'); };
@@ -1728,6 +1739,7 @@ function b64(buf){ let s = ''; const b = new Uint8Array(buf); for (let i = 0; i 
 function busyToChat(){ stopCall(); stat("I'm busy on another call right now. Let's chat here instead!"); setTimeout(() => { startChat(); }, 2200); }
 function stopCall(){
   const c = call; call = null; if (!c) return;
+  if (c.log && c.log.length) sendLog(c.sid, 'call', c.log);
   clearTimeout(c.limit); try { c.ws && c.ws.close(); } catch (e) {}
   try { c.stream && c.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   try { c.inCtx && c.inCtx.close(); } catch (e) {} try { c.outCtx && c.outCtx.close(); } catch (e) {}
@@ -1736,7 +1748,7 @@ function stopCall(){
 window.aiStartCall = async function(){
   if (call) return;
   view('aiCallView'); stat('Connecting...'); $('aiCal').classList.remove('show');
-  const c = call = { queue: [], playAt: 0, said: '' };
+  const c = call = { queue: [], playAt: 0, said: '', sid: newSid(), log: [] };
   try {
     c.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   } catch (e) { call = null; stat('Please allow your microphone to talk.'); return; }
@@ -1771,6 +1783,9 @@ window.aiStartCall = async function(){
     const sc = m.serverContent; if (!sc) return;
     if (sc.interrupted) stopPlayback();
     (sc.modelTurn && sc.modelTurn.parts || []).forEach(p => { if (p.inlineData && p.inlineData.data) play(p.inlineData.data); });
+    const addT = (role, t) => { const L = c.log; if (L.length && L[L.length - 1].role === role) L[L.length - 1].content += t; else L.push({ role, content: t }); };
+    if (sc.inputTranscription && sc.inputTranscription.text) addT('user', sc.inputTranscription.text);
+    if (sc.outputTranscription && sc.outputTranscription.text) addT('assistant', sc.outputTranscription.text);
     if (sc.outputTranscription && sc.outputTranscription.text) { c.said += sc.outputTranscription.text; if (/\b(book|schedul\w*)\b[^.?!]{0,30}\b(meeting|call)\b/i.test(c.said)) $('aiCal').classList.add('show'); if (c.said.length > 400) c.said = c.said.slice(-200); }
   };
   ws.onclose = (e) => { if (call !== c) return; if (!ready) { busyToChat(); return; } stopCall(); showBook('Thanks for the call!'); };
@@ -1780,6 +1795,7 @@ window.aiStartCall = async function(){
 window.aiEndCall = function(){ stopCall(); showBook('Thanks for the call!'); };
 window.aiStartChat = startChat;
 window.sarhanAngAi = function(){
+  logChat();
   if (typeof stopCall === 'function') stopCall();
   if (talked && !bookShown) { showBook('Before you go'); return; }
   $('aiModal').style.display = 'none'; talked = false; bookShown = false;
