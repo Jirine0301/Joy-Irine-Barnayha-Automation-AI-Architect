@@ -1760,13 +1760,14 @@ window.aiStartCall = async function(){
     const buf = c.outCtx.createBuffer(1, n, 24000); buf.copyToChannel(f, 0);
     const s = c.outCtx.createBufferSource(); s.buffer = buf; s.connect(c.outCtx.destination);
     const t = Math.max(c.outCtx.currentTime + 0.05, c.playAt); s.start(t); c.playAt = t + buf.duration;
-    c.queue.push(s); s.onended = () => { c.queue = c.queue.filter(x => x !== s); if (!c.queue.length && call === c) { stat("Go ahead, I'm listening..."); glow(true); } };
+    c.queue.push(s); s.onended = () => { c.queue = c.queue.filter(x => x !== s); if (!c.queue.length && call === c) { if (c.ending) { stopCall(); showBook('Thanks for the call!'); return; } stat("Go ahead, I'm listening..."); glow(true); } };
     stat('Joy is speaking...');
   }
   ws.onopen = () => ws.send(JSON.stringify({ setup: {} }));
   ws.onmessage = async (e) => {
     const t = typeof e.data === 'string' ? e.data : await e.data.text(); let m; try { m = JSON.parse(t); } catch (x) { return; }
     if (m.setupComplete) { ready = true; talked = true; glow(true); stat('Say hello to start!'); ws.send(JSON.stringify({ realtimeInput: { text: '(The visitor just connected to the call. Greet them now with your opening line.)' } })); return; }
+    if (m.toolCall) { const fc = (m.toolCall.functionCalls || []); fc.forEach(f => { if (f.name === 'end_call') c.ending = true; }); try { ws.send(JSON.stringify({ toolResponse: { functionResponses: fc.map(f => ({ id: f.id, name: f.name, response: { ok: true } })) } })); } catch (x) {} if (c.ending && !c.queue.length) setTimeout(() => { if (call === c && !c.queue.length) { stopCall(); showBook('Thanks for the call!'); } }, 1500); return; }
     const sc = m.serverContent; if (!sc) return;
     if (sc.interrupted) stopPlayback();
     (sc.modelTurn && sc.modelTurn.parts || []).forEach(p => { if (p.inlineData && p.inlineData.data) play(p.inlineData.data); });
