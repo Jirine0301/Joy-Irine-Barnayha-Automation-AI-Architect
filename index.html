@@ -1673,7 +1673,7 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
         <button class="ai-call" onclick="aiStartCall()">📞 Call</button>
         <button class="ai-chat" onclick="aiStartChat()">💬 Chat</button>
       </div>
-      <div class="ai-hint">Call me on WhatsApp, or chat with me here.</div>
+      <div class="ai-hint">Talk with my voice, or type if you prefer.</div>
     </div>
 
     <div id="aiCallView" style="display:none;flex-direction:column;gap:12px;width:100%;">
@@ -1720,9 +1720,66 @@ function showBook(msg){ view('aiBookView'); stat(msg || 'One last thing'); bookS
 function startChat(){ view('aiChatView'); stat('Chatting'); if (!history.length) { $('aiMsgs').innerHTML = ''; addMsg('ai', GREETING); history.push({ role: 'assistant', content: GREETING }); } setTimeout(() => $('aiText').focus(), 50); }
 window.buksanAngAi = function(){ $('aiModal').style.display = 'flex'; talked = false; bookShown = false; view('aiChoose'); stat('How would you like to talk?'); };
 window.aiBack = function(){ view('aiChoose'); stat('How would you like to talk?'); };
-window.aiStartCall = function(){ window.open('https://wa.me/639204826475?text=' + encodeURIComponent("Hi Joy! I visited your website and I'd like to call you."), '_blank', 'noopener'); };
+const TOKEN_URL = 'https://n8n-production-aec9aa78.up.railway.app/webhook/live-token';
+const LIVE_WS = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=';
+let call = null;
+function glow(on){ $('aiOrb').style.boxShadow = on ? '0 0 48px rgba(237,185,46,0.7),0 0 80px rgba(237,185,46,0.3)' : '0 0 28px rgba(237,185,46,0.35)'; }
+function b64(buf){ let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+function busyToChat(){ stopCall(); stat("I'm busy on another call right now. Let's chat here instead!"); setTimeout(() => { startChat(); }, 2200); }
+function stopCall(){
+  const c = call; call = null; if (!c) return;
+  clearTimeout(c.limit); try { c.ws && c.ws.close(); } catch (e) {}
+  try { c.stream && c.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  try { c.inCtx && c.inCtx.close(); } catch (e) {} try { c.outCtx && c.outCtx.close(); } catch (e) {}
+  glow(false);
+}
+window.aiStartCall = async function(){
+  if (call) return;
+  view('aiCallView'); stat('Connecting...'); $('aiCal').classList.remove('show');
+  const c = call = { queue: [], playAt: 0, said: '' };
+  try {
+    c.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) { call = null; stat('Please allow your microphone to talk.'); return; }
+  if (call !== c) return;
+  let token = null;
+  try { const r = await fetch(TOKEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); token = (await r.json()).token; } catch (e) {}
+  if (call !== c) return;
+  if (!token) { busyToChat(); return; }
+  c.outCtx = new AudioContext({ sampleRate: 24000 });
+  c.inCtx = new AudioContext({ sampleRate: 16000 });
+  const wl = 'class P extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(i){const ch=i[0]&&i[0][0];if(ch){for(let k=0;k<ch.length;k++)this.b.push(ch[k]);if(this.b.length>=1600){const o=new Int16Array(this.b.length);for(let k=0;k<this.b.length;k++){const v=Math.max(-1,Math.min(1,this.b[k]));o[k]=v<0?v*32768:v*32767;}this.port.postMessage(o.buffer,[o.buffer]);this.b=[];}}return true;}}registerProcessor("mic-pcm",P);';
+  await c.inCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([wl], { type: 'application/javascript' })));
+  const src = c.inCtx.createMediaStreamSource(c.stream); const node = new AudioWorkletNode(c.inCtx, 'mic-pcm'); src.connect(node);
+  const ws = c.ws = new WebSocket(LIVE_WS + encodeURIComponent(token));
+  let ready = false;
+  node.port.onmessage = (e) => { if (ready && ws.readyState === 1) ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(e.data), mimeType: 'audio/pcm;rate=16000' } } })); };
+  function stopPlayback(){ c.queue.forEach(s => { try { s.stop(); } catch (e) {} }); c.queue = []; c.playAt = 0; }
+  function play(b64data){
+    const bin = atob(b64data); const n = bin.length >> 1; const f = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v >= 32768) v -= 65536; f[i] = v / 32768; }
+    const buf = c.outCtx.createBuffer(1, n, 24000); buf.copyToChannel(f, 0);
+    const s = c.outCtx.createBufferSource(); s.buffer = buf; s.connect(c.outCtx.destination);
+    const t = Math.max(c.outCtx.currentTime + 0.05, c.playAt); s.start(t); c.playAt = t + buf.duration;
+    c.queue.push(s); s.onended = () => { c.queue = c.queue.filter(x => x !== s); if (!c.queue.length && call === c) { stat("Go ahead, I'm listening..."); glow(true); } };
+    stat('Joy is speaking...');
+  }
+  ws.onopen = () => ws.send(JSON.stringify({ setup: {} }));
+  ws.onmessage = async (e) => {
+    const t = typeof e.data === 'string' ? e.data : await e.data.text(); let m; try { m = JSON.parse(t); } catch (x) { return; }
+    if (m.setupComplete) { ready = true; talked = true; glow(true); stat('Say hello to start!'); ws.send(JSON.stringify({ realtimeInput: { text: '(The visitor just connected to the call. Greet them now with your opening line.)' } })); return; }
+    const sc = m.serverContent; if (!sc) return;
+    if (sc.interrupted) stopPlayback();
+    (sc.modelTurn && sc.modelTurn.parts || []).forEach(p => { if (p.inlineData && p.inlineData.data) play(p.inlineData.data); });
+    if (sc.outputTranscription && sc.outputTranscription.text) { c.said += sc.outputTranscription.text; if (/\b(book|schedul\w*)\b[^.?!]{0,30}\b(meeting|call)\b/i.test(c.said)) $('aiCal').classList.add('show'); if (c.said.length > 400) c.said = c.said.slice(-200); }
+  };
+  ws.onclose = (e) => { if (call !== c) return; if (!ready) { busyToChat(); return; } stopCall(); showBook('Thanks for the call!'); };
+  ws.onerror = () => {};
+  c.limit = setTimeout(() => { if (call === c) { stopCall(); showBook('Thanks for the call!'); } }, 10 * 60 * 1000);
+};
+window.aiEndCall = function(){ stopCall(); showBook('Thanks for the call!'); };
 window.aiStartChat = startChat;
 window.sarhanAngAi = function(){
+  if (typeof stopCall === 'function') stopCall();
   if (talked && !bookShown) { showBook('Before you go'); return; }
   $('aiModal').style.display = 'none'; talked = false; bookShown = false;
 };
