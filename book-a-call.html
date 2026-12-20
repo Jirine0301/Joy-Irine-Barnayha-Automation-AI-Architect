@@ -90,6 +90,9 @@ p{color:rgba(255,255,255,0.6);font-size:15px;margin-bottom:36px;}
       method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
       body: JSON.stringify({ src: src || 'nav', h: (function(){ try { return localStorage.getItem('sn_h') || ''; } catch(e){ return ''; } })(), event_uri: (p.event && p.event.uri) || '', invitee_uri: (p.invitee && p.invitee.uri) || '' })
     }).catch(function(){});
+    // Mark it in the WARM LEADS sheet (outreach lead by email, website lead by chat session)
+    var lead = { event_uri: (p.event && p.event.uri) || '', src: src || 'nav', email: q.get('email') || '', sid: (function(){ try { return localStorage.getItem('talk_sid') || ''; } catch(e){ return ''; } })() };
+    try { navigator.sendBeacon('https://n8n-production-aec9aa78.up.railway.app/webhook/warm-booked', new Blob([JSON.stringify(lead)], { type: 'text/plain' })); } catch(e){}
   });
 })();
 </script>
