@@ -64,9 +64,13 @@ p{color:rgba(255,255,255,0.6);font-size:15px;margin-bottom:36px;}
   } else {
     try { va = sessionStorage.getItem('va_ref'); } catch(e){}
   }
+  // Pre-fill Calendly for outreach leads (AI email link carries name, email, a2 = business)
+  var qs = new URLSearchParams(window.location.search), pre = new URLSearchParams();
+  ['name','email','a2'].forEach(function(k){ var v = qs.get(k); if (v) pre.set(k, v.slice(0, 200)); });
+  if (va) pre.set('utm_source', 'va' + va);
+  var el0 = document.querySelector('.calendly-inline-widget');
+  if (el0 && pre.toString()) el0.setAttribute('data-url', el0.getAttribute('data-url') + '?' + pre.toString());
   if (va) {
-    var el = document.querySelector('.calendly-inline-widget');
-    if (el) el.setAttribute('data-url', el.getAttribute('data-url') + '?utm_source=va' + va);
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
       a.setAttribute('href', a.getAttribute('href') + encodeURIComponent(' (ref: ' + va + ')'));
     });
