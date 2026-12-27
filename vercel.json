@@ -3,5 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/:va(\\d+)", "destination": "/book-a-call?va=:va", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/h/:code", "destination": "/h" }
   ]
 }

@@ -3,5 +3,6 @@ Allow: /
 Disallow: /1
 Disallow: /2
 Disallow: /3
+Disallow: /h/
 
 Sitemap: https://joyirinebarnayha.com/sitemap.xml
