@@ -803,7 +803,8 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
 <script defer src="/_vercel/insights/script.js"></script>
 <style>.ha .hero-content{visibility:hidden}</style><script>document.documentElement.classList.add('ha');setTimeout(function(){document.documentElement.classList.remove('ha')},3500)</script>
 <link rel="preload" as="image" href="/images/portfolio-3.webp" fetchpriority="high">
-<style>/* alternate section backgrounds black/gray */#ai-sales{background:var(--s1)}.aibuild-techstack{background:var(--bg)}#ai-build{background:var(--s1)}.services{background:var(--bg)}</style>
+<style>/* alternate section backgrounds black/gray */#ai-sales{background:var(--s1)}.aibuild-techstack{background:var(--bg)}#ai-build{background:var(--s1)}.services{background:var(--bg)}.faq{background:var(--s1)}.about{background:var(--bg)}</style>
+<style>/* same space above and below every section */section:not(.hero){padding-top:80px!important;padding-bottom:80px!important}section.portfolio{padding-bottom:0!important}@media(max-width:820px){section:not(.hero){padding-top:56px!important;padding-bottom:56px!important}}</style>
 <link rel="stylesheet" href="/js/hero-sphere.css">
 <style>.hero-photo{z-index:2!important}@media(max-width:700px){#tui-bg>div{left:-511px!important;width:1040px!important;top:-12%!important}.photo-shade{display:none!important}.hero-photo{z-index:1!important}#tui-bg{-webkit-mask-image:radial-gradient(ellipse 234px 40% at 130px 38%,#000 55%,transparent 100%)!important;mask-image:radial-gradient(ellipse 234px 40% at 130px 38%,#000 55%,transparent 100%)!important}}</style>
 <style id="hiw-anim">
@@ -870,6 +871,90 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
     <span class="mi">GoHighLevel</span><span class="mi">Make.com</span><span class="mi">Zapier</span><span class="mi">AI Integration</span><span class="mi">Vapi Voice AI</span><span class="mi">ElevenLabs</span><span class="mi">Claude AI</span><span class="mi">Landing Pages</span><span class="mi">Workflow Design</span><span class="mi">Zoho CRM</span><span class="mi">GoHighLevel</span><span class="mi">Make.com</span><span class="mi">Zapier</span><span class="mi">AI Integration</span><span class="mi">Vapi Voice AI</span><span class="mi">ElevenLabs</span><span class="mi">Claude AI</span><span class="mi">Landing Pages</span><span class="mi">Workflow Design</span><span class="mi">Zoho CRM</span>
   </div>
 </div>
+
+<!-- TOOLS -->
+<style>
+.hub{position:relative;height:860px;max-width:1200px;margin:0 auto;}
+.hub:before{content:"";position:absolute;left:50%;top:50%;width:760px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(circle at 42% 45%,rgba(120,60,255,.34),transparent 46%),radial-gradient(circle at 60% 52%,rgba(214,0,120,.42),transparent 48%),radial-gradient(circle at 50% 72%,rgba(237,185,46,.16),transparent 45%);filter:blur(34px);animation:hubGlow 11s ease-in-out infinite;pointer-events:none;}
+@keyframes hubGlow{50%{opacity:.68}}
+.hub>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.hub line{stroke:rgba(255,255,255,.34);stroke-width:1;stroke-dasharray:1.5 4;}
+.hub circle{fill:#edb92e;}
+.hub-n{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:0;height:0;will-change:transform;}
+.hub-c{position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.hub-n:hover .hub-c{transform:scale(1.09);}
+.hub-c i{width:34px;height:34px;display:flex;}
+.hub-c img{width:100%;height:100%;object-fit:contain;}
+.hub-n span{position:absolute;top:42px;left:-70px;width:140px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.78);}
+.hub-n.big .hub-c{left:-54px;top:-54px;width:108px;height:108px;background:var(--c);gap:7px;box-shadow:0 14px 44px rgba(139,0,75,.5);}
+.hub .hub-i{position:static;width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;}
+.hub-n.mid .hub-c{left:-40px;top:-40px;width:80px;height:80px;box-shadow:0 0 0 2px rgba(237,185,46,.75),0 12px 34px rgba(0,0,0,.5);}.hub-n.mid i{width:42px;height:42px;}.hub-n.mid span{top:50px;font-weight:800;color:#fff;}
+.hub-n.big b{font-size:11.5px;font-weight:800;color:#fff;letter-spacing:.2px;line-height:1.15;text-align:center;max-width:84px;}
+.hub-me{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;letter-spacing:-.3px;color:#fff;background:radial-gradient(circle at 50% 38%,#3a0a24,#0d0508 78%);box-shadow:0 0 0 2px rgba(237,185,46,.85),0 0 0 6px rgba(237,185,46,.12),0 0 64px rgba(214,0,120,.65);}
+.hub-me img{transform:translate(3%,-1%)!important;width:64%;height:auto;display:block;}
+@media(max-width:820px){.hub{height:1060px;max-width:430px;}.hub:before{width:380px;height:560px;}
+.hub-n{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);}
+.hub-c{left:-22px;top:-22px;width:44px;height:44px;}.hub-c i{width:24px;height:24px;}.hub-n.mid .hub-c{left:-27px;top:-27px;width:54px;height:54px;}.hub-n.mid i{width:30px;height:30px;}.hub-n.mid span{top:33px;}
+.hub-n span{top:26px;left:-36px;width:72px;font-size:10px;line-height:1.2;}
+.hub-n.big .hub-c{left:-39px;top:-39px;width:78px;height:78px;gap:4px;}.hub .hub-i{width:22px;height:22px;}.hub-n.big b{font-size:9px;letter-spacing:-.2px;}
+.hub-me{width:80px;height:80px;margin:-40px 0 0 -40px;font-size:15px;}}
+.hub-head{text-align:center;margin:0 0 34px;}.hub-head .sec-h2{margin:0 auto;}section.tools{background:linear-gradient(180deg,#080808 0,#080808 300px,#1c0010 58%,#0d0005 100%);}.hub-head p{max-width:600px;margin:20px auto 0;font-size:16px;line-height:1.7;color:rgba(255,255,255,.62);}
+@media(max-width:820px){.hub-head p{font-size:14px;}}
+</style>
+<section class="tools">
+  <div class="tools-inner">
+    <div class="hub-head">
+      <div class="sec-label">Works with your entire stack</div>
+      <h2 class="sec-h2">Connects with every platform.<br><span class="mg">Works with all of them.</span></h2>
+      <p>Deep integrations with CRM, management systems, cloud platforms, <span style="white-space:nowrap">e-commerce</span> stores, and the tools you already use. Every cloud. Every system.</p>
+    </div>
+    <div class="hub" id="toolsHub"><svg aria-hidden="true"></svg>
+<div class="hub-n big" style="--x:43.92;--y:92.35;--mx:49.05;--my:95.68;--c:linear-gradient(145deg,#e0107f,#a8005a);"><div class="hub-c"><svg class="hub-i" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg><b>any<br>API</b></div></div>
+<div class="hub-n big" style="--x:84.35;--y:12.21;--mx:13.02;--my:53.02;--c:linear-gradient(145deg,#5b3df0,#3a1fb8);"><div class="hub-c"><svg class="hub-i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>any<br>SaaS</b></div></div>
+<div class="hub-n big" style="--x:39.07;--y:7.38;--mx:13.58;--my:10.68;--c:linear-gradient(145deg,#8a2be2,#5a12a8);"><div class="hub-c"><svg class="hub-i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>any<br>database</b></div></div>
+<div class="hub-n big" style="--x:7.66;--y:84.77;--mx:84.98;--my:11.6;--c:linear-gradient(145deg,#c2006a,#8B004B);"><div class="hub-c"><svg class="hub-i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg><b>any<br>file</b></div></div>
+<div class="hub-n big" style="--x:81.37;--y:89.03;--mx:87.11;--my:57.17;--c:linear-gradient(145deg,#f0a81c,#d07f0a);"><div class="hub-c"><svg class="hub-i" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.6 11.700A3.700 3.700 0 0 0 6 19z"/></svg><b>any<br>environment</b></div></div>
+<div class="hub-n mid" style="--x:93.63;--y:75.03;--mx:10.96;--my:67.56;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://gohighlevel.com&size=128" alt="GoHighLevel"></i></div><span>GoHighLevel</span></div>
+<div class="hub-n mid" style="--x:64.39;--y:86.54;--mx:23.79;--my:92.58;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/n8n" alt="n8n"></i></div><span>n8n</span></div>
+<div class="hub-n mid" style="--x:70.21;--y:46.81;--mx:21.2;--my:43.62;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/claude" alt="Claude AI" style="filter:hue-rotate(15deg) saturate(1.4) brightness(1.1);"></i></div><span>Claude AI</span></div>
+<div class="hub-n mid" style="--x:26.19;--y:91.52;--mx:75.81;--my:93.62;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/make" alt="Make.com"></i></div><span>Make.com</span></div>
+<div class="hub-n mid" style="--x:55.0;--y:11.75;--mx:24.65;--my:83.88;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/zapier" alt="Zapier"></i></div><span>Zapier</span></div>
+<div class="hub-n" style="--x:66.05;--y:66.48;--mx:40.44;--my:25.75;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://openai.com&size=128" alt="ChatGPT"></i></div><span>ChatGPT</span></div>
+<div class="hub-n" style="--x:79.05;--y:31.0;--mx:63.33;--my:21.44;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://vapi.ai&size=128" alt="Vapi.ai"></i></div><span>Vapi.ai</span></div>
+<div class="hub-n" style="--x:95.01;--y:28.67;--mx:90.39;--my:20.5;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://heygen.com&size=128" alt="HeyGen"></i></div><span>HeyGen</span></div>
+<div class="hub-n" style="--x:36.49;--y:43.91;--mx:69.44;--my:39.49;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/airtable" alt="Airtable"></i></div><span>Airtable</span></div>
+<div class="hub-n" style="--x:8.13;--y:41.01;--mx:39.12;--my:6.19;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://workspace.google.com&size=128" alt="Google Workspace"></i></div><span>Google Workspace</span></div>
+<div class="hub-n" style="--x:20.86;--y:71.03;--mx:87.59;--my:33.25;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://notion.so&size=128" alt="Notion"></i></div><span>Notion</span></div>
+<div class="hub-n" style="--x:70.77;--y:4.51;--mx:91.56;--my:45.99;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/zoho" alt="Zoho CRM"></i></div><span>Zoho CRM</span></div>
+<div class="hub-n" style="--x:52.41;--y:75.5;--mx:19.4;--my:30.91;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://canva.com&size=128" alt="Canva"></i></div><span>Canva</span></div>
+<div class="hub-n" style="--x:36.81;--y:69.52;--mx:40.76;--my:36.61;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://elevenlabs.io&size=128" alt="ElevenLabs"></i></div><span>ElevenLabs</span></div>
+<div class="hub-n" style="--x:4.39;--y:9.62;--mx:86.17;--my:85.02;"><div class="hub-c"><i><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://capcut.com&size=128" alt="CapCut"></i></div><span>CapCut</span></div>
+<div class="hub-n" style="--x:84.35;--y:59.94;--mx:32.54;--my:17.45;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/html5" alt="HTML/CSS"></i></div><span>HTML / CSS</span></div>
+<div class="hub-n" style="--x:24.5;--y:6.95;--mx:55.15;--my:87.11;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/woocommerce" alt="WooCommerce"></i></div><span>WooCommerce</span></div>
+<div class="hub-n" style="--x:8.3;--y:61.22;--mx:24.13;--my:75.27;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/wordpress" alt="WordPress"></i></div><span>WordPress</span></div>
+<div class="hub-n" style="--x:21.7;--y:47.5;--mx:56.08;--my:12.82;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/instagram" alt="Instagram"></i></div><span>Instagram</span></div>
+<div class="hub-n" style="--x:45.48;--y:26.94;--mx:57.18;--my:72.33;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/whatsapp" alt="WhatsApp"></i></div><span>WhatsApp</span></div>
+<div class="hub-n" style="--x:30.3;--y:25.75;--mx:29.58;--my:61.08;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/googlesheets" alt="Google Sheets"></i></div><span>Google Sheets</span></div>
+<div class="hub-n" style="--x:62.32;--y:29.72;--mx:62.33;--my:30.61;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/meta" alt="Meta"></i></div><span>Meta</span></div>
+<div class="hub-n" style="--x:96.76;--y:49.22;--mx:91.6;--my:76.03;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/firebase" alt="Firebase"></i></div><span>Firebase</span></div>
+<div class="hub-n" style="--x:15.32;--y:22.79;--mx:82.64;--my:65.84;"><div class="hub-c"><i><img src="https://cdn.simpleicons.org/shopify" alt="Shopify"></i></div><span>Shopify</span></div>
+<div class="hub-me"><img src="/images/ja-logo.png" alt="Joy Irine Barnayha logo"></div></div>
+  </div>
+</section>
+<script>
+(function(){var H=document.getElementById('toolsHub'),S=H.querySelector(':scope>svg'),N=[].slice.call(H.querySelectorAll('.hub-n')),ns='http://www.w3.org/2000/svg',on=false,W,T,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var L=N.map(function(){var l=document.createElementNS(ns,'line');S.appendChild(l);return l;}),D=N.map(function(){var c=document.createElementNS(ns,'circle');c.setAttribute('r',2.2);S.appendChild(c);return c;});
+  function size(){W=H.clientWidth;T=H.clientHeight;draw(0);}
+  // every position is worked out fresh from its fixed spot, so nothing can drift away
+  function draw(t){var m=innerWidth<=820,cx=W/2,cy=T/2;N.forEach(function(n,i){var s=n.style,x=W*s.getPropertyValue(m?'--mx':'--x')/100,y=T*s.getPropertyValue(m?'--my':'--y')/100,r=m?3:7,a=t/1000;
+    x+=Math.sin(a*.42+i*1.7)*r;y+=Math.cos(a*.36+i*2.3)*r;n.style.transform='translate('+(x-W*s.getPropertyValue(m?'--mx':'--x')/100)+'px,'+(y-T*s.getPropertyValue(m?'--my':'--y')/100)+'px)';
+    L[i].setAttribute('x1',cx);L[i].setAttribute('y1',cy);L[i].setAttribute('x2',x);L[i].setAttribute('y2',y);
+    var p=((a/7)+i*.37)%1;D[i].setAttribute('cx',x+(cx-x)*p);D[i].setAttribute('cy',y+(cy-y)*p);D[i].setAttribute('opacity',Math.sin(p*Math.PI)*.85);});}
+  function loop(t){if(!on)return;draw(t);requestAnimationFrame(loop);}
+  addEventListener('resize',size);size();if(still)return;
+  new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop);}else if(!v)on=false;}).observe(H);
+})();
+</script>
 
 <!-- HOW IT WORKS -->
 <section class="hiw" id="how-it-works">
@@ -1485,31 +1570,6 @@ footer{background:var(--bg);padding:32px 64px;display:flex;align-items:center;ju
         <p><strong>Can you connect it to my CRM?</strong> Yes. Every form and booking is connected, so leads get an instant reply and follow-up.</p>
         <p><strong>Will it work on mobile?</strong> Yes. Every page is built and tested for phones first.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section class="tools">
-  <div class="tools-inner">
-    <div class="tools-lbl">Tools I Use</div>
-    <div class="tools-list">
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://gohighlevel.com&size=128" alt="GoHighLevel"></div><span>GoHighLevel</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/make" alt="Make.com"></div><span>Make.com</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/zapier" alt="Zapier"></div><span>Zapier</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/claude" alt="Claude AI" style="filter:hue-rotate(15deg) saturate(1.4) brightness(1.1);"></div><span>Claude AI</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://vapi.ai&size=128" alt="Vapi.ai"></div><span>Vapi.ai</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://elevenlabs.io&size=128" alt="ElevenLabs"></div><span>ElevenLabs</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://openai.com&size=128" alt="ChatGPT"></div><span>ChatGPT</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/zoho" alt="Zoho CRM"></div><span>Zoho CRM</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/airtable" alt="Airtable"></div><span>Airtable</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://notion.so&size=128" alt="Notion"></div><span>Notion</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://workspace.google.com&size=128" alt="Google Workspace"></div><span>Google Workspace</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/html5" alt="HTML/CSS"></div><span>HTML / CSS</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://capcut.com&size=128" alt="CapCut"></div><span>CapCut</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://heygen.com&size=128" alt="HeyGen"></div><span>HeyGen</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://canva.com&size=128" alt="Canva"></div><span>Canva</span></div>
-      <div class="tool"><div class="tool-logo-wrap"><img src="https://cdn.simpleicons.org/n8n" alt="n8n"></div><span>n8n</span></div>
     </div>
   </div>
 </section>
@@ -2550,7 +2610,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script id="scroll-reveal">addEventListener("load",()=>{if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
-const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch,.tools-list,.services-grid");
+const hero=document.querySelector(".hero");const skip=e=>(hero&&hero.contains(e))||e.closest("#how-it-works,#smm,nav,header,footer,#tui-switch,.tools-list,.hub,.services-grid");
 const zoomIn=(wrap,item,st)=>{const tl=[...document.querySelectorAll(wrap+" "+item)];if(!tl.length)return;tl.forEach(t=>t.style.transition="none");
 gsap.from(tl,{scale:.8,opacity:0,duration:.8,ease:"power2.out",stagger:st,scrollTrigger:{trigger:wrap,start:"top 85%",once:true},onComplete:()=>tl.forEach(t=>{t.style.transition="";})});};
 zoomIn(".tools-list",".tool",.08);zoomIn(".services-grid","> .svc",.15);
